@@ -3,12 +3,13 @@ export type Lang = "pt" | "en";
 export type Project = {
   title: string;
   description: string;
-  stack: { name: string; slug: string }[];
-  details: string;
-  gallery: string[];
-  href: string;
+  details?: string;
+  stack: string[];
   image?: string;
+  site?: string;
+  repo?: string;
   status?: string;
+  featured?: boolean;
 };
 
 export type Content = {
@@ -23,6 +24,7 @@ export type Content = {
   };
   hero: {
     role: string;
+    summary: string;
     photoAlt: string;
     facts: { label: string; value: string }[];
     cv: string;
@@ -31,7 +33,6 @@ export type Content = {
     scroll: string;
   };
   about: { title: string; text: string; flagsLabel: string };
-  services: { title: string; items: { title: string; description: string }[] };
   experience: {
     title: string;
     sub: string;
@@ -50,7 +51,7 @@ export type Content = {
   projects: {
     title: string;
     imageAlt: string;
-    stackLabel: string;
+    moreTitle: string;
     codeLabel: string;
     siteLabel: string;
     items: Project[];
@@ -59,10 +60,8 @@ export type Content = {
   education: {
     title: string;
     eduLabel: string;
-    certLabel: string;
     langLabel: string;
     edu: { title: string; detail: string; dates: string }[];
-    certs: { title: string; issuer: string }[];
     languages: { name: string; level: string }[];
   };
   github: {
@@ -91,9 +90,9 @@ const GITHUB = "https://github.com/yuri-g1";
 export const content: Record<Lang, Content> = {
   pt: {
     meta: {
-      title: "Yuri Gabriel | Desenvolvedor de software",
+      title: "Yuri Gabriel | Desenvolvedor Full Stack",
       description:
-        "Yuri Gabriel, desenvolvedor de software: front-end, back-end, APIs, bancos de dados e QA.",
+        "Yuri Gabriel, desenvolvedor full stack: front-end, back-end, APIs e bancos de dados.",
     },
     nav: {
       about: "Sobre",
@@ -104,11 +103,13 @@ export const content: Record<Lang, Content> = {
       language: "Idioma",
     },
     hero: {
-      role: "Desenvolvedor de software e Quality Assurance",
+      role: "Full Stack Engineer",
+      summary:
+        "Desenvolvedor Full Stack com mais de 3 anos construindo aplicações web em produção com React, Next.js, Node.js e TypeScript para empresas europeias. Entreguei mais de 10 sites e aplicações web de ponta a ponta numa empresa romena, de back-ends em Node.js a sites com mais de 500 páginas. Também fui o único desenvolvedor front-end de uma plataforma B2B norueguesa de crédito para bancos, hoje em produção, e desenvolvedor front-end de uma plataforma EdTech norueguesa de leitura para crianças e professores.",
       photoAlt: "Foto de Yuri Gabriel",
       facts: [
-        { label: "Experiência", value: "3+ anos" },
-        { label: "Foco", value: "Front-end, Back-end e QA" },
+        { label: "Experiência", value: "4+ anos" },
+        { label: "Foco", value: "Front-end e Back-end" },
         { label: "Idiomas", value: "Português nativo, Inglês fluente" },
         { label: "Modelo", value: "Remoto ou presencial" },
       ],
@@ -121,59 +122,26 @@ export const content: Record<Lang, Content> = {
       title: "Sobre mim",
       flagsLabel:
         "Bandeiras de Brasil, Romênia, Noruega, Holanda, Estados Unidos e Reino Unido",
-      text: "Sou desenvolvedor com atuação paralela em Quality Assurance. Há 3 anos entrego, de forma remota, landing pages e produtos completos para empresas internacionais na Romênia, na Noruega, na Holanda e em outros países. Nesse período, também trabalhei bastante com desenvolvimento e manutenção de sistemas, integração de APIs e modelagem de bancos de dados.",
-    },
-    services: {
-      title: "O que eu faço",
-      items: [
-        {
-          title: "Landing pages completas",
-          description:
-            "Do design à implementação, com arquitetura de front-end escalável em Next.js, React e TypeScript.",
-        },
-        {
-          title: "UI/UX no Figma",
-          description:
-            "Interfaces personalizadas e pensadas para o público de cada produto.",
-        },
-        {
-          title: "Performance e SEO",
-          description:
-            "Lighthouse, SEO, AEO e GEO com Search Console e Tag Manager.",
-        },
-        {
-          title: "Animação 3D na web",
-          description: "Experiências interativas com Three.js e GSAP.",
-        },
-        {
-          title: "Backends em Node.js",
-          description: "APIs REST e pequenos serviços para dar vida ao front.",
-        },
-        {
-          title: "QA e testes de API",
-          description:
-            "Playwright, testes de estresse, permissões e tempos de resposta.",
-        },
-      ],
+      text: "Sou desenvolvedor full stack. Há 4 anos entrego, de forma remota, landing pages e produtos completos para empresas internacionais na Romênia, na Noruega, na Holanda e em outros países. Nesse período, também trabalhei bastante com desenvolvimento e manutenção de sistemas, integração de APIs e modelagem de bancos de dados.",
     },
     experience: {
       title: "Experiência",
       logoAlt: "Logo da",
-      sub: "Trabalhei remotamente com empresas na Romênia, na Noruega e em outros países, cuidando de produtos do design ao deploy. Construí interfaces para o setor financeiro e para educação, testei APIs e sistemas de ponta a ponta e mantive tudo rápido, acessível e responsivo em qualquer dispositivo.",
+      sub: "Trabalho remoto para empresas na Romênia e na Noruega: uma agência web, uma fintech de crédito e uma plataforma EdTech.",
       jobs: [
         {
           org: "Vasonim",
           logo: "/logos/vasonim.png",
           country: "ro",
-          role: "Desenvolvedor Fullstack",
-          place: "Romênia · Remoto",
+          role: "Desenvolvedor Full Stack",
+          place: "Bucareste, Romênia · Remoto",
           dates: "Jan 2023 - Atual",
           bullets: [
-            "Lidero a criação completa de landing pages e soluções tecnológicas para clientes, do design até a implementação.",
-            "Designs de UI/UX personalizados e arquiteturas de front-end escaláveis em Next.js, React e TypeScript.",
-            "Validações rigorosas de performance (Lighthouse) e responsividade em diferentes breakpoints e dispositivos.",
-            "Otimizações completas de SEO, AEO e GEO com Google Search Console e Google Tag Manager.",
-            "Projetos que vão de arquiteturas web simples a animações 3D complexas com Three.js e GSAP, além de pequenos backends em Node.js.",
+            "Desenvolvi o back-end em Node.js do allcove.ro: um webhook do Contentful dispara a revalidação sob demanda do Next.js, as páginas atualizam em até 5 segundos após a publicação e o cliente gerencia mais de 200 mídias sozinho; também exibe avaliações do Google em tempo real pela Places API.",
+            "Criei no Airtable um sistema de reserva de armazéns para um cliente de logística: transportadoras de toda a Europa agendam horários no próprio idioma em vez de chegar sem aviso.",
+            "Criei um scraper de produtos em JavaScript server-side para o Google Sheets, usado diariamente pela equipe de uma loja online: detecta a plataforma da loja (Shopify, Wix, própria) e extrai fotos e dados a partir de uma URL, substituindo um cadastro manual que levava horas.",
+            "Elevei a nota de Performance do Lighthouse no mobile de uma média de 40 para 90+ em todos os templates do havenfort-logistics.com, site com mais de 500 páginas e elementos 3D, com WebP/AVIF, cache em CDN, code splitting, lazy loading e SSR/SSG do Next.js.",
+            "Entreguei mais de 10 projetos em Next.js, React e TypeScript, incluindo lojas Shopify e 3D com Three.js e GSAP, com SEO técnico e otimização para mecanismos de resposta e generativos (AEO, GEO) auditados em todos.",
           ],
         },
         {
@@ -181,114 +149,98 @@ export const content: Record<Lang, Content> = {
           logo: "/logos/symetrisk.png",
           country: "no",
           role: "Desenvolvedor Front-end",
-          place: "Noruega · Remoto",
+          place: "Oslo, Noruega · Remoto",
           dates: "Fev 2025 - Jun 2026",
           bullets: [
-            "Frontend principal feito por mim: três interfaces personalizadas para bancos, mutuários de empréstimo e avaliadores de crédito.",
-            "Busca e transformação de dados do backend via API para calcular e exibir métricas financeiras precisas.",
-            "Responsividade mobile em todas as plataformas, apesar do foco desktop-first.",
-            "Edição de vídeos simples para demonstrações do app em eventos e reuniões.",
-            "Testes de API de permissões e tempos de resposta, validando os dados e a lógica de cálculo.",
+            "Construí toda a interface em React, Next.js e TypeScript como único desenvolvedor front-end num time de 3 pessoas: mais de 20 telas para bancos, tomadores e analistas de crédito, incluindo a visão das conexões entre bancos e empresas com um gráfico por conexão.",
+            "Identifiquei mais de 100 falhas de permissão na API em 16 meses de testes de regressão semanais, reportei cada uma ao desenvolvedor back-end e retestei a correção; depois automatizei os testes de API com Playwright.",
+            "Reduzi a busca e o carregamento da lista de tomadores de 6s para 2,5s com debounce e paginação no servidor, planejada com o back-end.",
+            "Implementei métricas de crédito (Equity Ratio, Net Interest-Bearing Debt, NIBD-to-EBITDA, Interest Coverage, Security Coverage) calculadas no front-end com dados do Brønnøysund Register, com filtros para triar clientes por métrica.",
+            "Publiquei hotfixes em produção (AWS CodeBuild, invalidação de cache do CloudFront) e editei dados de teste no banco para validar correções da API.",
           ],
         },
         {
           org: "Langory",
           logo: "/logos/langory.png?v=5",
           country: "no",
-          role: "Quality Assurance & Desenvolvedor Front-end",
-          place: "Noruega · Remoto",
+          role: "Desenvolvedor Front-end & QA",
+          place: "Oslo, Noruega · Remoto",
           dates: "Out 2024 - Out 2025",
           bullets: [
-            "Correção de bugs de responsividade em toda a plataforma e redesign da antiga landing page.",
-            "Redesign de interfaces por público: experiências distintas para crianças de acordo com a idade e para professores de acordo com o tema.",
-            "Validação de histórias infantis geradas por IA quanto a coerência, adequação à idade e precisão das traduções.",
-            "Testes de API e de estresse focados em permissões e limites do sistema, acompanhando gargalos de performance.",
+            "Implementei interfaces em React, Next.js e TypeScript para dois públicos: telas por faixa etária para crianças (5-12) e por tema para professores.",
+            "Redesenhei a landing page e corrigi bugs de responsividade em toda a plataforma.",
+            "Auditei e corrigi problemas de acessibilidade no modo de leitura para dislexia e nos temas de cor.",
+            "Fiz testes de API e carga no Postman para medir quantos usuários liam histórias ao mesmo tempo; revisei histórias geradas por IA quanto à coerência.",
           ],
         },
       ],
     },
     projects: {
-      title: "Projetos selecionados",
+      title: "Projetos",
+      moreTitle: "Outros projetos",
       imageAlt: "Imagem do projeto",
-      stackLabel: "Tecnologias",
-      codeLabel: "Ver no GitHub",
+      codeLabel: "Código",
       siteLabel: "Ver o site",
       items: [
         {
-          title: "yuri-g1.github.io",
+          title: "YourShelf",
+          featured: true,
           description:
-            "Este portfólio. Página única bilíngue com animações, bento grids e dados vindos de uma API própria.",
-          stack: [
-            { name: "React", slug: "react" },
-            { name: "TypeScript", slug: "typescript" },
-            { name: "Tailwind CSS", slug: "tailwindcss" },
-            { name: "Motion", slug: "framer" },
-          ],
+
+            "App full stack em que usuários montam uma estante de filmes e amigos recomendam títulos.",
           details:
-            "Feito do zero com React 19 e Vite, com conteúdo em português e inglês, animações com Motion e layout pensado primeiro para o celular.",
-          gallery: [
-            "https://picsum.photos/seed/yuri-portfolio-a/900/600",
-            "https://picsum.photos/seed/yuri-portfolio-b/900/600",
-          ],
-          href: `${GITHUB}/yuri-g1.github.io`,
-          image: "https://picsum.photos/seed/yuri-portfolio-desk/1400/1000",
+
+            "API REST em Node.js, Express e MongoDB (16 endpoints, senhas com hash scrypt, sessões em cookie, rate limiting, máquina de estados de amizade) e front-end em Next.js/React, publicado no Render e na Vercel.",
+          stack: ["Node.js", "REST APIs", "Next.js (SSR/SPA)", "React.js", "JavaScript", "CSS", "Vercel"],
+          image: "/yourshelf.png",
+          site: "https://yourshelf-xi.vercel.app",
+          repo: `${GITHUB}/yourshelf`,
         },
         {
-          title: "GitHub Stats API",
+          title: "Validador SAP",
+          featured: true,
           description:
-            "API em Node que agrega repositórios e linguagens do GitHub para alimentar este site.",
-          stack: [
-            { name: "Node.js", slug: "nodedotjs" },
-            { name: "Express", slug: "express" },
-            { name: "GitHub", slug: "github" },
-          ],
+
+            "Automação (RPA) em Node.js + Playwright em uso diário numa empresa global de energia offshore: valida em média 1.000 notas fiscais por dia no SAP.",
           details:
-            "Serviço em Node que consulta a API do GitHub, agrega repositórios e linguagens e entrega um JSON simples para o portfólio.",
-          gallery: [
-            "https://picsum.photos/seed/yuri-api-a/900/600",
-            "https://picsum.photos/seed/yuri-api-b/900/600",
-          ],
-          href: GITHUB,
-          image: "https://picsum.photos/seed/yuri-api-server/900/600",
+
+            "Extrai dados com OCR (Tesseract.js) e pdftotext e envia divergências para revisão manual. Reduziu um dia inteiro de conferência manual a minutos.",
+          stack: ["Node.js", "Playwright", "RPA", "JavaScript"],
+          image: "/sap-validator.png",
+        },
+        {
+          title: "Snoozy",
+          featured: true,
+          description:
+            "Extensão para o Chrome que mostra quanto tempo você passa em cada site e te cutuca com uma preguiça sonolenta quando a pausa vira procrastinação.",
+          details:
+            "Conta o tempo por domínio, deixa você marcar sites como produtivos ou distrativos, gera relatórios diários e semanais e tem um modo foco que bloqueia distrações. Tudo fica no seu computador por padrão.",
+          stack: ["TypeScript", "Next.js (SSR/SPA)", "React.js", "Tailwind CSS", "Vercel"],
+          image: "/snoozy.png",
+          site: "https://snoozy-lp.vercel.app/",
           status: "Em desenvolvimento",
         },
         {
           title: "Sistema de agendamento logístico",
           description:
-            "Sistema de agendamento para um cliente de logística, construído em uma plataforma low-code. Usuários de vários países agendam entregas de caminhões nos armazéns por um formulário personalizado, que coleta os dados essenciais logo de início e deixa todo o processo de entrada mais rápido.",
-          stack: [],
-          details:
-            "Sistema de agendamento para um cliente de logística, construído em uma plataforma low-code. Usuários de vários países agendam entregas de caminhões nos armazéns por um formulário personalizado, que coleta os dados essenciais logo de início e deixa todo o processo de entrada mais rápido.",
-          gallery: ["/logistics-scheduling.png"],
-          href: GITHUB,
+
+            "Sistema de reserva de armazéns no Airtable para um cliente de logística: transportadoras de toda a Europa agendam horários no próprio idioma em vez de chegar sem aviso.",
+          image: "/logistics-scheduling.png",
+          stack: ["Airtable"],
         },
         {
-          title: "Snoozy",
+          title: "yuri-g1.github.io",
           description:
-            "Extensão para o Chrome que mostra quanto tempo você passa em cada site e te cutuca com uma preguiça sonolenta quando a pausa vira procrastinação.",
-          stack: [],
-          details:
-            "Conta o tempo por domínio, deixa você marcar sites como produtivos ou distrativos, gera relatórios diários e semanais e tem um modo foco que bloqueia distrações. Tudo fica no seu computador por padrão.",
-          gallery: ["/snoozy.png"],
-          href: "https://snoozy-lp.vercel.app/",
+            "Este portfólio. Página única bilíngue com React 19, Vite e animações com Motion, pensada primeiro para o celular.",
+          stack: ["React.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+          repo: `${GITHUB}/yuri-g1.github.io`,
+        },
+        {
+          title: "GitHub Stats API",
+          description:
+            "Serviço em Node que consulta a API do GitHub e entrega repositórios e linguagens em um JSON simples para este site.",
+          stack: ["Node.js", "REST APIs", "GitHub"],
           status: "Em desenvolvimento",
-        },
-        {
-          title: "Validador SAP",
-          description: "Automação em Node.js + Playwright que valida notas fiscais no SAP usando OCR (Tesseract.js) e pdftotext.",
-          stack: [],
-          details: "Automação em Node.js + Playwright que valida notas fiscais no SAP usando OCR (Tesseract.js) e pdftotext.",
-          gallery: [],
-          href: GITHUB,
-        },
-        {
-          title: "Próximo projeto",
-          description: "Em construção. Acompanhe o progresso no GitHub.",
-          stack: [],
-          details:
-            "O próximo projeto vai aparecer aqui assim que for publicado.",
-          gallery: [],
-          href: GITHUB,
         },
       ],
     },
@@ -296,37 +248,48 @@ export const content: Record<Lang, Content> = {
       title: "Habilidades",
       groups: [
         {
-          name: "Frontend",
+          name: "Front-end",
           items: [
             "HTML",
             "CSS",
             "JavaScript",
             "TypeScript",
-            "React.js",
-            "Next.js (SSR/SPA)",
+            "React",
+            "Next.js (SSR/SSG)",
             "Remix",
-            "Micro Frontends",
+            "Vite",
             "Tailwind CSS",
             "Three.js",
             "GSAP",
-            "Framer Motion",
-            "Mapbox GL JS",
+            "Shopify",
+            "SEO",
+            "AEO",
+            "GEO",
           ],
         },
         {
-          name: "Backend",
+          name: "Back-end",
           items: [
             "Node.js",
-            "APIs REST",
+            "Express",
+            "REST APIs",
+            "MongoDB",
             "SQL",
             "MySQL",
-            "CMS (Contentful)",
-            "OAuth 2.0",
-            "Google Cloud Platform",
-            "Airtable",
+            "Contentful",
             "Webhooks",
+            "AWS (CodeBuild, CloudFront)",
             "RPA",
-            "HTTP",
+          ],
+        },
+        {
+          name: "Testes & QA",
+          items: [
+            "Playwright",
+            "Postman",
+            "Testes de API",
+            "Lighthouse",
+            "WCAG",
           ],
         },
         {
@@ -337,52 +300,16 @@ export const content: Record<Lang, Content> = {
             "Figma",
             "Vercel",
             "Cloudflare",
-            "npm",
-            "Pacote Office",
-            "Postman",
-          ],
-        },
-        {
-          name: "Performance e Descoberta",
-          items: [
-            "Lighthouse",
-            "SEO",
-            "AEO",
-            "GEO",
-            "Google Search Console",
-            "Google Tag Manager",
-          ],
-        },
-        {
-          name: "Quality Assurance",
-          items: [
-            "Controle de Qualidade",
-            "Testes Funcionais",
-            "Testes Regressivos",
-            "Testes Exploratórios",
-            "Testes de API REST",
-            "Playwright",
-            "Chrome DevTools",
-            "WCAG",
-          ],
-        },
-        {
-          name: "Boas práticas",
-          items: [
-            "Clean Code",
-            "SOLID",
+            "Airtable",
             "Scrum",
             "Kanban",
-            "CI/CD",
-            "Design Patterns",
           ],
         },
       ],
     },
     education: {
-      title: "Formação e certificações",
+      title: "Formação",
       eduLabel: "Formação acadêmica",
-      certLabel: "Certificações",
       langLabel: "Idiomas",
       edu: [
         {
@@ -395,16 +322,6 @@ export const content: Record<Lang, Content> = {
           detail: "Inglês, nível Plus 4",
           dates: "Jul 2022 - Dez 2027",
         },
-      ],
-      certs: [
-        { title: "Introduction to Cybersecurity", issuer: "Cisco" },
-        {
-          title: "Model Context Protocol: Advanced Topics",
-          issuer: "Anthropic",
-        },
-        { title: "Claude Code 101", issuer: "Anthropic" },
-        { title: "Building Effective Human-Agent Teams", issuer: "Anthropic" },
-        { title: "AI Fluency: Framework & Foundations", issuer: "Anthropic" },
       ],
       languages: [
         { name: "Português", level: "Nativo" },
@@ -433,9 +350,9 @@ export const content: Record<Lang, Content> = {
   },
   en: {
     meta: {
-      title: "Yuri Gabriel | Software Developer",
+      title: "Yuri Gabriel | Full Stack Engineer",
       description:
-        "Yuri Gabriel, software developer: front-end, back-end, APIs, databases and QA.",
+        "Yuri Gabriel, full stack engineer: front-end, back-end, APIs and databases.",
     },
     nav: {
       about: "About",
@@ -446,11 +363,13 @@ export const content: Record<Lang, Content> = {
       language: "Language",
     },
     hero: {
-      role: "Software developer and Quality Assurance",
+      role: "Full Stack Engineer",
+      summary:
+        "Full Stack Developer with 3+ years building production web applications with React, Next.js, Node.js and TypeScript for European companies. Delivered 10+ websites and web applications end to end at a Romanian company, from Node.js back-ends to 500+ page sites. Also sole front-end developer of a Norwegian B2B lending platform for banks, now in production, and front-end developer of a Norwegian EdTech reading platform for children and teachers.",
       photoAlt: "Photo of Yuri Gabriel",
       facts: [
-        { label: "Experience", value: "3+ years" },
-        { label: "Focus", value: "Front-end, Back-end and QA" },
+        { label: "Experience", value: "4+ years" },
+        { label: "Focus", value: "Front-end and Back-end" },
         { label: "Languages", value: "Native Portuguese, fluent English" },
         { label: "Work setup", value: "Remote or on-site" },
       ],
@@ -463,59 +382,26 @@ export const content: Record<Lang, Content> = {
       title: "About me",
       flagsLabel:
         "Flags of Brazil, Romania, Norway, the Netherlands, the United States and the United Kingdom",
-      text: "I'm a developer with a parallel track in Quality Assurance. For 3 years I've remotely shipped complete landing pages and products for international companies in Romania, Norway, the Netherlands and beyond. Along the way, I've also done a lot of system development and maintenance, API integration and database modeling.",
-    },
-    services: {
-      title: "What I do",
-      items: [
-        {
-          title: "Complete landing pages",
-          description:
-            "From design to implementation, with scalable front-end architecture in Next.js, React and TypeScript.",
-        },
-        {
-          title: "UI/UX in Figma",
-          description:
-            "Custom interfaces designed around each product audience.",
-        },
-        {
-          title: "Performance & SEO",
-          description:
-            "Lighthouse, SEO, AEO and GEO with Search Console and Tag Manager.",
-        },
-        {
-          title: "3D web animation",
-          description: "Interactive experiences with Three.js and GSAP.",
-        },
-        {
-          title: "Node.js backends",
-          description: "REST APIs and small services that power the front end.",
-        },
-        {
-          title: "QA & API testing",
-          description:
-            "Playwright, stress testing, permissions and response times.",
-        },
-      ],
+      text: "I'm a full stack engineer. For 4 years I've remotely shipped complete landing pages and products for international companies in Romania, Norway, the Netherlands and beyond. Along the way, I've also done a lot of system development and maintenance, API integration and database modeling.",
     },
     experience: {
       title: "Experience",
       logoAlt: "Logo of",
-      sub: "I have worked remotely with companies in Romania, Norway and other countries, owning products from design to deploy. I built interfaces for finance and education, tested APIs and systems end to end, and kept everything fast, accessible and responsive on any device.",
+      sub: "Remote work for companies in Romania and Norway: a web agency, a fintech lending platform and an EdTech platform.",
       jobs: [
         {
           org: "Vasonim",
           logo: "/logos/vasonim.png",
           country: "ro",
-          role: "Fullstack Developer",
-          place: "Romania · Remote",
+          role: "Full Stack Developer",
+          place: "Bucharest, Romania · Remote",
           dates: "Jan 2023 - Present",
           bullets: [
-            "Lead the end-to-end creation of landing pages and technology solutions for clients, from design through implementation.",
-            "Custom, user-focused UI/UX and scalable front-end architectures in Next.js, React and TypeScript.",
-            "Rigorous performance (Lighthouse) and responsiveness validation across breakpoints and devices.",
-            "Comprehensive SEO, AEO and GEO optimization with Google Search Console and Google Tag Manager.",
-            "Projects ranging from simple web architectures to complex 3D animations with Three.js and GSAP, plus small Node.js backends.",
+            "Developed the Node.js back-end of allcove.ro: a Contentful webhook triggers Next.js on-demand revalidation, so pages update within 5 seconds of publishing and the client manages 200+ media assets without a developer; also shows live Google reviews through the Places API.",
+            "Built a warehouse booking system on Airtable for a logistics client: carriers from across Europe book slots in their own language instead of arriving unannounced.",
+            "Created a product scraper in server-side JavaScript for Google Sheets, used daily by an online store team: it detects the store platform (Shopify, Wix, custom) and pulls photos and product data from a URL, replacing manual entry that took hours for a handful of products.",
+            "Raised Lighthouse Performance on mobile from an average of 40 to 90+ across all page templates of havenfort-logistics.com, a 500+ page site with 3D elements, using WebP/AVIF, CDN caching, code splitting, lazy loading and Next.js SSR/SSG.",
+            "Delivered 10+ client projects in Next.js, React and TypeScript, including Shopify stores and 3D in Three.js and GSAP, with technical SEO and answer/generative engine optimization (AEO, GEO) audited on every project.",
           ],
         },
         {
@@ -523,114 +409,98 @@ export const content: Record<Lang, Content> = {
           logo: "/logos/symetrisk.png",
           country: "no",
           role: "Front-end Developer",
-          place: "Norway · Remote",
+          place: "Oslo, Norway · Remote",
           dates: "Feb 2025 - Jun 2026",
           bullets: [
-            "Built the core front end: three tailored interfaces for banks, loan borrowers and credit scorers.",
-            "Fetched and transformed backend data via API to calculate and display accurate financial metrics.",
-            "Mobile responsiveness across all platforms despite a desktop-first focus.",
-            "Simple video editing for app demos at events and meetings.",
-            "API testing for permissions and response times, validating data correctness and calculation logic.",
+            "Built the entire UI in React, Next.js and TypeScript as the sole front-end developer in a 3-person team: 20+ screens for banks, borrowers and credit scorers, including a bank-company connections view with a chart per connection.",
+            "Identified 100+ API permission flaws over 16 months of weekly regression tests, reported each to the back-end developer and re-tested the fix; later automated the API tests in Playwright.",
+            "Cut borrower search and list load time from 6s to 2.5s with debounced search and server-side pagination, planned with the back-end developer.",
+            "Implemented credit metrics (Equity Ratio, Net Interest-Bearing Debt, NIBD-to-EBITDA, Interest Coverage, Security Coverage) calculated in the front-end from Brønnøysund Register data, with filters to screen clients by each metric.",
+            "Deployed production hotfixes (AWS CodeBuild, CloudFront cache invalidation) and edited test data in the database to verify API fixes.",
           ],
         },
         {
           org: "Langory",
           logo: "/logos/langory.png?v=5",
           country: "no",
-          role: "Quality Assurance & Front-end Developer",
-          place: "Norway · Remote",
+          role: "Front-end Developer & QA",
+          place: "Oslo, Norway · Remote",
           dates: "Oct 2024 - Oct 2025",
           bullets: [
-            "Fixed UI responsiveness bugs across the platform and redesigned the old landing page.",
-            "Redesigned interfaces by audience: distinct experiences for children by age and for teachers by theme.",
-            "Validated AI-generated children's stories for coherence, age-appropriateness and accurate translations.",
-            "API and stress testing focused on permissions and system limits, tracking performance bottlenecks.",
+            "Implemented interfaces in React, Next.js and TypeScript for two audiences: age-based views for children (5-12) and theme-based ones for teachers.",
+            "Redesigned the landing page and fixed UI responsiveness bugs across the platform.",
+            "Audited and fixed accessibility issues in the dyslexia-friendly reading mode and color themes.",
+            "Ran API and load tests in Postman to find how many users could read stories at once without overload; reviewed AI-generated stories for coherence.",
           ],
         },
       ],
     },
     projects: {
-      title: "Selected projects",
+      title: "Projects",
+      moreTitle: "More projects",
       imageAlt: "Project image",
-      stackLabel: "Tech stack",
-      codeLabel: "View on GitHub",
+      codeLabel: "Code",
       siteLabel: "Visit site",
       items: [
         {
-          title: "yuri-g1.github.io",
+          title: "YourShelf",
+          featured: true,
           description:
-            "This portfolio. A bilingual single page with animation, bento grids and data from its own API.",
-          stack: [
-            { name: "React", slug: "react" },
-            { name: "TypeScript", slug: "typescript" },
-            { name: "Tailwind CSS", slug: "tailwindcss" },
-            { name: "Motion", slug: "framer" },
-          ],
+
+            "Full stack app where users keep a shelf of movies and friends recommend titles.",
           details:
-            "Built from scratch with React 19 and Vite, with Portuguese and English content, Motion animations and a mobile-first layout.",
-          gallery: [
-            "https://picsum.photos/seed/yuri-portfolio-a/900/600",
-            "https://picsum.photos/seed/yuri-portfolio-b/900/600",
-          ],
-          href: `${GITHUB}/yuri-g1.github.io`,
-          image: "https://picsum.photos/seed/yuri-portfolio-desk/1400/1000",
+
+            "REST API in Node.js, Express and MongoDB (16 endpoints, scrypt-hashed passwords, session cookies, rate limiting, friend-request state machine) and a Next.js/React front-end, deployed on Render and Vercel.",
+          stack: ["Node.js", "REST APIs", "Next.js (SSR/SPA)", "React.js", "JavaScript", "CSS", "Vercel"],
+          image: "/yourshelf.png",
+          site: "https://yourshelf-xi.vercel.app",
+          repo: `${GITHUB}/yourshelf`,
         },
         {
-          title: "GitHub Stats API",
+          title: "SAP Validator",
+          featured: true,
           description:
-            "A Node API that aggregates GitHub repositories and languages to power this site.",
-          stack: [
-            { name: "Node.js", slug: "nodedotjs" },
-            { name: "Express", slug: "express" },
-            { name: "GitHub", slug: "github" },
-          ],
+
+            "Node.js + Playwright automation (RPA) in daily use at a global offshore energy company: validates 1,000 invoices/day on average against SAP.",
           details:
-            "A Node service that queries the GitHub API, aggregates repositories and languages and returns a simple JSON for the portfolio.",
-          gallery: [
-            "https://picsum.photos/seed/yuri-api-a/900/600",
-            "https://picsum.photos/seed/yuri-api-b/900/600",
-          ],
-          href: GITHUB,
-          image: "https://picsum.photos/seed/yuri-api-server/900/600",
+
+            "Extracts data with OCR (Tesseract.js) and pdftotext and sends mismatches to manual review. Cut a full day of manual checks to minutes.",
+          stack: ["Node.js", "Playwright", "RPA", "JavaScript"],
+          image: "/sap-validator.png",
+        },
+        {
+          title: "Snoozy",
+          featured: true,
+          description:
+            "A Chrome extension that shows how much time you spend on each site and nudges you with a sleepy sloth when a break turns into procrastination.",
+          details:
+            "Tracks time per domain, lets you label sites as productive or distracting, builds daily and weekly reports and has a focus mode that blocks distractions. Everything stays on your computer by default.",
+          stack: ["TypeScript", "Next.js (SSR/SPA)", "React.js", "Tailwind CSS", "Vercel"],
+          image: "/snoozy.png",
+          site: "https://snoozy-lp.vercel.app/",
           status: "In progress",
         },
         {
           title: "Logistics Scheduling System",
           description:
-            "A scheduling system for a logistics client, built on a low-code platform. International users book truck deliveries to warehouses through a customized form that collects the essential data upfront, streamlining and speeding up the whole intake process.",
-          stack: [],
-          details:
-            "A scheduling system for a logistics client, built on a low-code platform. International users book truck deliveries to warehouses through a customized form that collects the essential data upfront, streamlining and speeding up the whole intake process.",
-          gallery: ["/logistics-scheduling.png"],
-          href: GITHUB,
+
+            "Warehouse booking system on Airtable for a logistics client: carriers from across Europe book slots in their own language instead of arriving unannounced.",
+          image: "/logistics-scheduling.png",
+          stack: ["Airtable"],
         },
         {
-          title: "Snoozy",
+          title: "yuri-g1.github.io",
           description:
-            "A Chrome extension that shows how much time you spend on each site and nudges you with a sleepy sloth when a break turns into procrastination.",
-          stack: [],
-          details:
-            "Tracks time per domain, lets you label sites as productive or distracting, builds daily and weekly reports and has a focus mode that blocks distractions. Everything stays on your computer by default.",
-          gallery: ["/snoozy.png"],
-          href: "https://snoozy-lp.vercel.app/",
+            "This portfolio. A bilingual single page built with React 19, Vite and Motion animations, designed mobile-first.",
+          stack: ["React.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+          repo: `${GITHUB}/yuri-g1.github.io`,
+        },
+        {
+          title: "GitHub Stats API",
+          description:
+            "A Node service that queries the GitHub API and returns repositories and languages as a simple JSON for this site.",
+          stack: ["Node.js", "REST APIs", "GitHub"],
           status: "In progress",
-        },
-        {
-          title: "SAP Validator",
-          description: "Node.js + Playwright automation that validates invoices in SAP using OCR (Tesseract.js) and pdftotext.",
-          stack: [],
-          details: "Node.js + Playwright automation that validates invoices in SAP using OCR (Tesseract.js) and pdftotext.",
-          gallery: [],
-          href: GITHUB,
-        },
-        {
-          title: "Next project",
-          description: "Under construction. Follow the progress on GitHub.",
-          stack: [],
-          details:
-            "The next project will show up here as soon as it is published.",
-          gallery: [],
-          href: GITHUB,
         },
       ],
     },
@@ -638,93 +508,68 @@ export const content: Record<Lang, Content> = {
       title: "Skills",
       groups: [
         {
-          name: "Frontend",
+          name: "Front-end",
           items: [
             "HTML",
             "CSS",
             "JavaScript",
             "TypeScript",
-            "React.js",
-            "Next.js (SSR/SPA)",
+            "React",
+            "Next.js (SSR/SSG)",
             "Remix",
-            "Micro Frontends",
+            "Vite",
             "Tailwind CSS",
             "Three.js",
             "GSAP",
-            "Framer Motion",
-            "Mapbox GL JS",
+            "Shopify",
+            "SEO",
+            "AEO",
+            "GEO",
           ],
         },
         {
-          name: "Backend",
+          name: "Back-end",
           items: [
             "Node.js",
+            "Express",
             "REST APIs",
+            "MongoDB",
             "SQL",
             "MySQL",
-            "CMS (Contentful)",
-            "OAuth 2.0",
-            "Google Cloud Platform",
-            "Airtable",
+            "Contentful",
             "Webhooks",
+            "AWS (CodeBuild, CloudFront)",
             "RPA",
-            "HTTP",
           ],
         },
         {
-          name: "Tooling",
+          name: "Testing & QA",
+          items: [
+            "Playwright",
+            "Postman",
+            "API testing",
+            "Lighthouse",
+            "WCAG",
+          ],
+        },
+        {
+          name: "Tools",
           items: [
             "Git",
             "GitHub",
             "Figma",
             "Vercel",
             "Cloudflare",
-            "npm",
-            "Microsoft Office",
-            "Postman",
-          ],
-        },
-        {
-          name: "Performance & Discovery",
-          items: [
-            "Lighthouse",
-            "SEO",
-            "AEO",
-            "GEO",
-            "Google Search Console",
-            "Google Tag Manager",
-          ],
-        },
-        {
-          name: "Quality Assurance",
-          items: [
-            "Quality Control",
-            "Functional Testing",
-            "Regression Testing",
-            "Exploratory Testing",
-            "REST API Testing",
-            "Playwright",
-            "Chrome DevTools",
-            "WCAG",
-          ],
-        },
-        {
-          name: "Practices",
-          items: [
-            "Clean Code",
-            "SOLID",
+            "Airtable",
             "Scrum",
             "Kanban",
-            "CI/CD",
-            "Design Patterns",
           ],
         },
       ],
     },
     education: {
-      title: "Education & certifications",
+      title: "Education",
       eduLabel: "Academic",
-      certLabel: "Certifications",
       langLabel: "Languages",
       edu: [
         {
@@ -737,16 +582,6 @@ export const content: Record<Lang, Content> = {
           detail: "English, Level Plus 4",
           dates: "Jul 2022 - Dec 2027",
         },
-      ],
-      certs: [
-        { title: "Introduction to Cybersecurity", issuer: "Cisco" },
-        {
-          title: "Model Context Protocol: Advanced Topics",
-          issuer: "Anthropic",
-        },
-        { title: "Claude Code 101", issuer: "Anthropic" },
-        { title: "Building Effective Human-Agent Teams", issuer: "Anthropic" },
-        { title: "AI Fluency: Framework & Foundations", issuer: "Anthropic" },
       ],
       languages: [
         { name: "Portuguese", level: "Native" },

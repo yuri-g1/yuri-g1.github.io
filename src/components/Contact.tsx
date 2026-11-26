@@ -31,17 +31,16 @@ export function Contact() {
   return (
     <section id="contato" className="scroll-mt-24 px-4 md:px-8">
       <Reveal>
-        <div className="mx-auto max-w-[1400px] overflow-hidden rounded-[2rem] bg-accent p-6 md:p-12 lg:p-16"
-        >
-          <div className="flex flex-col justify-between gap-12 py-4 lg:py-8">
+        <div className="mx-auto max-w-[1400px] py-8 text-center md:py-16">
+          <div className="flex flex-col items-center gap-12">
             <div>
-              <h2 className="max-w-[14ch] text-5xl font-semibold leading-[0.95] tracking-[-0.05em] md:text-7xl xl:text-8xl">
+              <h2 className="mx-auto max-w-[14ch] text-5xl font-semibold leading-[0.95] tracking-[-0.05em] md:text-7xl xl:text-8xl">
                 {t.contact.title}
               </h2>
-              <p className="mt-6 max-w-[40ch] text-lg text-fg/70 md:text-xl">{t.contact.sub}</p>
+              <p className="mx-auto mt-6 max-w-[40ch] text-lg text-fg/70 md:text-xl">{t.contact.sub}</p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={copy}
@@ -62,13 +61,13 @@ export function Contact() {
                 </button>
                 <CvButton label={t.contact.cvLabel} variant="outline" />
               <div className="flex items-center gap-3">
-                <MailButton className="grid size-14 place-items-center rounded-full border border-fg/20 transition-colors duration-300 hover:bg-fg hover:text-accent" />
+                <MailButton className="grid size-14 place-items-center rounded-full border border-fg/20 transition-colors duration-300 hover:bg-fg hover:text-bg" />
                 <a
                   href={linkedin}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="LinkedIn"
-                  className="grid size-14 place-items-center rounded-full border border-fg/20 transition-colors duration-300 hover:bg-fg hover:text-accent"
+                  className="grid size-14 place-items-center rounded-full border border-fg/20 transition-colors duration-300 hover:bg-fg hover:text-bg"
                 >
                   <LinkedinLogoIcon size={22} weight="fill" />
                 </a>
@@ -77,7 +76,7 @@ export function Contact() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="GitHub"
-                  className="grid size-14 place-items-center rounded-full border border-fg/20 transition-colors duration-300 hover:bg-fg hover:text-accent"
+                  className="grid size-14 place-items-center rounded-full border border-fg/20 transition-colors duration-300 hover:bg-fg hover:text-bg"
                 >
                   <GithubLogoIcon size={22} weight="fill" />
                 </a>

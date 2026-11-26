@@ -1,15 +1,11 @@
-import { About } from './components/About'
-import { Contact } from './components/Contact'
-import { Education } from './components/Education'
-import { Experience } from './components/Experience'
-import { Footer } from './components/Footer'
-import { Hero } from './components/Hero'
-import { Nav } from './components/Nav'
-import { Projects } from './components/Projects'
-import { Services } from './components/Services'
-import { Skills } from './components/Skills'
-import { LangProvider } from './i18n/LangProvider'
-import { Cursor } from './components/Cursor'
+import { Contact } from "./components/Contact";
+import { Experience } from "./components/Experience";
+import { Hero } from "./components/Hero";
+import { Nav } from "./components/Nav";
+import { Projects } from "./components/Projects";
+import { Skills } from "./components/Skills";
+import { LangProvider } from "./i18n/LangProvider";
+import { Cursor } from "./components/Cursor";
 
 function App() {
   return (
@@ -17,20 +13,14 @@ function App() {
       <Cursor />
       <Nav />
       <main className="flex flex-col gap-24 pb-4 md:gap-32">
-        <div>
-          <Hero />
-          <About />
-        </div>
-        <Services />
+        <Hero />
         <Experience />
-        <Skills />
-        <Education />
         <Projects />
+        <Skills />
         <Contact />
       </main>
-      <Footer />
     </LangProvider>
-  )
+  );
 }
 
-export default App
+export default App;

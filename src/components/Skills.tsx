@@ -3,6 +3,7 @@ import {
   ArrowsClockwiseIcon,
   ChatCircleTextIcon,
   CheckSquareIcon,
+  CloudIcon,
   CodeIcon,
   CompassIcon,
   CubeIcon,
@@ -34,6 +35,16 @@ const icons: Record<string, string> = {
   JavaScript: 'javascript',
   TypeScript: 'typescript',
   'React.js': 'react',
+  React: 'react',
+  'Next.js (SSR/SSG)': 'nextdotjs',
+  Vite: 'vite',
+  Shopify: 'shopify',
+  Express: 'express',
+  MongoDB: 'mongodb',
+  Contentful: 'contentful',
+  MySQL: 'mysql',
+  Cloudflare: 'cloudflare',
+  Airtable: 'airtable',
   'Next.js (SSR/SPA)': 'nextdotjs',
   Remix: 'remix',
   'Tailwind CSS': 'tailwindcss',
@@ -60,9 +71,7 @@ const icons: Record<string, string> = {
 
 const brandIcons: Record<string, string> = {
   ...icons,
-  MySQL: 'mysql',
   Airtable: 'airtable',
-  Cloudflare: 'cloudflare',
 }
 
 const imageIcons: Record<string, string> = {
@@ -92,6 +101,9 @@ const glyphs: Record<string, Icon> = {
   'Testes de API REST': TestTubeIcon,
   'REST API Testing': TestTubeIcon,
   WCAG: WheelchairIcon,
+  'Testes de API': TestTubeIcon,
+  'API testing': TestTubeIcon,
+  'AWS (CodeBuild, CloudFront)': CloudIcon,
   'Clean Code': CodeIcon,
   SOLID: CubeIcon,
   Scrum: ArrowsClockwiseIcon,
@@ -100,19 +112,21 @@ const glyphs: Record<string, Icon> = {
   'Design Patterns': PolygonIcon,
 }
 
-function SkillIcon({ name }: { name: string }) {
+export function SkillIcon({ name }: { name: string }) {
   const Glyph = glyphs[name]
   if (Glyph) return <Glyph size={16} weight="duotone" className="shrink-0 text-fg/70" />
   const src = imageIcons[name] ?? (brandIcons[name] && `https://cdn.simpleicons.org/${brandIcons[name]}`)
   return src ? <img src={src} alt="" className="size-4 shrink-0" /> : null
 }
 
+const mainStack = ['React', 'Next.js (SSR/SSG)', 'TypeScript', 'JavaScript', 'Node.js', 'Express', 'MongoDB', 'MySQL']
+
 export function Skills() {
   const { t, lang } = useLang()
   const reduce = useReducedMotion()
   const [open, setOpen] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
-  const items = t.skills.groups.flatMap((g) => g.items).filter((item) => icons[item])
+  const items = mainStack
 
   useEffect(() => {
     const el = dialog.current
@@ -127,7 +141,7 @@ export function Skills() {
         <h2 className="text-center text-5xl font-semibold leading-[0.95] tracking-[-0.05em] md:text-7xl">{t.skills.title}</h2>
       </Reveal>
 
-      <ul className="mt-12 flex flex-wrap justify-center gap-2 md:mt-16">
+      <ul className="mx-auto mt-12 grid max-w-[60rem] grid-cols-2 gap-3 sm:grid-cols-4 md:mt-16">
         {items.map((item, i) => (
           <motion.li
             key={item}
@@ -135,14 +149,14 @@ export function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: (i % 8) * 0.03 }}
-            className="group flex aspect-square w-[calc(25%-0.375rem)] flex-col items-center justify-center gap-2 rounded-2xl bg-[#fbfbfa] p-1.5 sm:gap-3 sm:p-3 text-center ring-1 ring-line sm:w-28 md:w-32"
+            className="flex aspect-[3/2] flex-col items-center justify-center gap-3 rounded-3xl sm:aspect-[4/3] sm:gap-4 bg-[#fbfbfa] p-4 text-center ring-1 ring-line transition-transform duration-300 hover:-translate-y-1"
           >
             <img
-              src={`https://cdn.simpleicons.org/${icons[item]}`}
+              src={imageIcons[item] ?? `https://cdn.simpleicons.org/${icons[item]}`}
               alt=""
-              className="size-7 sm:size-8 md:size-9"
+              className="size-9 sm:size-11 md:size-14"
             />
-            <span className="line-clamp-2 text-[10px] font-medium leading-tight text-fg/70 sm:text-xs">{item}</span>
+            <span className="text-base font-semibold tracking-[-0.02em] md:text-lg">{item.replace(/ \(.*\)$/, '')}</span>
           </motion.li>
         ))}
       </ul>

@@ -6,9 +6,9 @@
 </p>
 
 <p align="center">
-  Software Developer building production web apps with React, Next.js, Node.js and TypeScript for European companies since 2023.
+  Full Stack Engineer building production web apps with React, Next.js, Node.js and TypeScript for European companies since 2023.
   Shipped 10+ web solutions for a Romanian agency, the full front-end of a Norwegian fintech lending platform for banks,
-  and interfaces for a Norwegian EdTech platform. Front-end, back-end and a QA background, so what I ship is tested, accessible and fast.
+  and interfaces for a Norwegian EdTech platform. Front-end and back-end, with testing built into the work, so what I ship is reliable, accessible and fast.
 </p>
 
 <p align="center"><sub>English (fluent) &nbsp;&nbsp; Portuguese (native)</sub></p>
