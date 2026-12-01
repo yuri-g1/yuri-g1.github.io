@@ -232,7 +232,7 @@ function Avatar({ repo, layoutId, transition, className = '' }: { repo: Repo; la
     <motion.span
       layoutId={layoutId}
       transition={transition}
-      className={`grid size-7 shrink-0 place-items-center overflow-hidden rounded-full bg-surface text-[11px] font-medium uppercase text-fg/70 ring-2 ring-[#fbfbfa] [&_img]:size-full [&_img]:object-cover ${className}`}
+      className={`grid size-7 shrink-0 place-items-center overflow-hidden rounded-full bg-surface text-[11px] font-medium uppercase text-fg/70 ring-2 ring-[var(--card,#fbfbfa)] [&_img]:size-full [&_img]:object-cover ${className}`}
     >
       {repo.logo ?? repo.name.charAt(0)}
     </motion.span>
@@ -260,7 +260,7 @@ export function GitHubActivity({ username, lang, className = '' }: { username: s
   const heading = s.total(total, Number.isFinite(parsedYear) ? parsedYear : null)
 
   return (
-    <div className={`relative overflow-hidden rounded-3xl bg-[#fbfbfa] p-4 ring-1 ring-line ${repos.length ? 'pb-[76px]' : ''} ${className}`}>
+    <div className={`relative overflow-hidden rounded-3xl bg-[var(--card,#fbfbfa)] p-4 ring-1 ring-line ${repos.length ? 'pb-[76px]' : ''} ${className}`}>
       <p className="mb-4 px-1.5 text-base font-medium">{heading}</p>
 
       <Grid contributions={contributions} label={heading} locale={locale} s={s} reduce={reduce} />
@@ -289,7 +289,7 @@ export function GitHubActivity({ username, lang, className = '' }: { username: s
                 aria-expanded={open}
                 aria-controls={`${uid}-panel`}
                 aria-label={open ? s.hide : s.show}
-                className="grid size-7 shrink-0 place-items-center rounded-full bg-[#fbfbfa] text-fg/40"
+                className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--card,#fbfbfa)] text-fg/40"
               >
                 <motion.svg
                   viewBox="0 0 24 24"

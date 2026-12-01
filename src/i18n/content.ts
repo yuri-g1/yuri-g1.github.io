@@ -221,26 +221,19 @@ export const content: Record<Lang, Content> = {
           status: "Em desenvolvimento",
         },
         {
+          title: "GitHub Stats API",
+          description:
+            "Já está no ar nesta página: o gráfico de contribuições e os repositórios mais ativos, logo abaixo dos projetos, vêm da API do GitHub e se atualizam a cada visita.",
+          image: "/github-stats.png",
+          stack: ["React.js", "TypeScript", "REST APIs", "GitHub"],
+        },
+        {
           title: "Sistema de agendamento logístico",
           description:
 
             "Sistema de reserva de armazéns no Airtable para um cliente de logística: transportadoras de toda a Europa agendam horários no próprio idioma em vez de chegar sem aviso.",
           image: "/logistics-scheduling.png",
           stack: ["Airtable"],
-        },
-        {
-          title: "yuri-g1.github.io",
-          description:
-            "Este portfólio. Página única bilíngue com React 19, Vite e animações com Motion, pensada primeiro para o celular.",
-          stack: ["React.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-          repo: `${GITHUB}/yuri-g1.github.io`,
-        },
-        {
-          title: "GitHub Stats API",
-          description:
-            "Serviço em Node que consulta a API do GitHub e entrega repositórios e linguagens em um JSON simples para este site.",
-          stack: ["Node.js", "REST APIs", "GitHub"],
-          status: "Em desenvolvimento",
         },
       ],
     },
@@ -481,26 +474,19 @@ export const content: Record<Lang, Content> = {
           status: "In progress",
         },
         {
+          title: "GitHub Stats API",
+          description:
+            "Already live on this very page: the contribution graph and top repositories right below the projects come from the GitHub API and refresh on every visit.",
+          image: "/github-stats.png",
+          stack: ["React.js", "TypeScript", "REST APIs", "GitHub"],
+        },
+        {
           title: "Logistics Scheduling System",
           description:
 
             "Warehouse booking system on Airtable for a logistics client: carriers from across Europe book slots in their own language instead of arriving unannounced.",
           image: "/logistics-scheduling.png",
           stack: ["Airtable"],
-        },
-        {
-          title: "yuri-g1.github.io",
-          description:
-            "This portfolio. A bilingual single page built with React 19, Vite and Motion animations, designed mobile-first.",
-          stack: ["React.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-          repo: `${GITHUB}/yuri-g1.github.io`,
-        },
-        {
-          title: "GitHub Stats API",
-          description:
-            "A Node service that queries the GitHub API and returns repositories and languages as a simple JSON for this site.",
-          stack: ["Node.js", "REST APIs", "GitHub"],
-          status: "In progress",
         },
       ],
     },
