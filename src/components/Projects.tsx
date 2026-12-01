@@ -63,7 +63,7 @@ function Links({ p }: { p: Project }) {
 function Card({ p }: { p: Project }) {
   const { t } = useLang()
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-[#fbfbfa] ring-1 ring-line">
+    <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-[#fbfbfa] ring-1 ring-line transition-colors duration-300 hover:ring-fg/30">
       <div className="relative aspect-[16/10] bg-surface">
         {p.image ? (
           <img src={p.image} alt={`${t.projects.imageAlt} ${p.title}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-left-top" />

@@ -98,14 +98,14 @@ export const content: Record<Lang, Content> = {
       about: "Sobre",
       experience: "Experiência",
       projects: "Projetos",
-      skills: "Habilidades",
+      skills: "Stack",
       contact: "Fale comigo",
       language: "Idioma",
     },
     hero: {
       role: "Full Stack Engineer",
       summary:
-        "Desenvolvedor Full Stack com mais de 3 anos construindo aplicações web em produção com React, Next.js, Node.js e TypeScript para empresas europeias. Entreguei mais de 10 sites e aplicações web de ponta a ponta numa empresa romena, de back-ends em Node.js a sites com mais de 500 páginas. Também fui o único desenvolvedor front-end de uma plataforma B2B norueguesa de crédito para bancos, hoje em produção, e desenvolvedor front-end de uma plataforma EdTech norueguesa de leitura para crianças e professores.",
+        "Desenvolvedor Full Stack com 4 anos construindo aplicações web em produção com React, Next.js, Node.js e TypeScript para empresas europeias. Entreguei mais de 10 aplicações de ponta a ponta numa empresa romena, de back-ends em Node.js a sites com mais de 500 páginas. Também sou o único desenvolvedor front-end de uma plataforma B2B norueguesa de crédito para bancos, já em produção, e desenvolvedor front-end de uma plataforma EdTech norueguesa de leitura para crianças e professores.",
       photoAlt: "Foto de Yuri Gabriel",
       facts: [
         { label: "Experiência", value: "4+ anos" },
@@ -187,7 +187,7 @@ export const content: Record<Lang, Content> = {
           featured: true,
           description:
 
-            "App full stack em que usuários montam uma estante de filmes e amigos recomendam títulos.",
+            "App full stack em que usuários montam uma estante com filmes, jogos, livros e álbuns, e amigos deixam recomendações nela.",
           details:
 
             "API REST em Node.js, Express e MongoDB (16 endpoints, senhas com hash scrypt, sessões em cookie, rate limiting, máquina de estados de amizade) e front-end em Next.js/React, publicado no Render e na Vercel.",
@@ -245,7 +245,7 @@ export const content: Record<Lang, Content> = {
       ],
     },
     skills: {
-      title: "Habilidades",
+      title: "Stack",
       groups: [
         {
           name: "Front-end",
@@ -278,7 +278,7 @@ export const content: Record<Lang, Content> = {
             "MySQL",
             "Contentful",
             "Webhooks",
-            "AWS (CodeBuild, CloudFront)",
+            "AWS (CodeBuild, CloudFront, CloudWatch)",
             "RPA",
           ],
         },
@@ -358,14 +358,14 @@ export const content: Record<Lang, Content> = {
       about: "About",
       experience: "Experience",
       projects: "Projects",
-      skills: "Skills",
+      skills: "Stack",
       contact: "Get in touch",
       language: "Language",
     },
     hero: {
       role: "Full Stack Engineer",
       summary:
-        "Full Stack Developer with 3+ years building production web applications with React, Next.js, Node.js and TypeScript for European companies. Delivered 10+ websites and web applications end to end at a Romanian company, from Node.js back-ends to 500+ page sites. Also sole front-end developer of a Norwegian B2B lending platform for banks, now in production, and front-end developer of a Norwegian EdTech reading platform for children and teachers.",
+        "Full Stack Engineer with 4 years building production web applications with React, Next.js, Node.js and TypeScript for European companies. Delivered 10+ applications end to end at a Romanian company, from Node.js back-ends to 500+ page sites. Also sole front-end developer of a Norwegian B2B lending platform for banks, now in production, and front-end developer of a Norwegian EdTech reading platform for children and teachers.",
       photoAlt: "Photo of Yuri Gabriel",
       facts: [
         { label: "Experience", value: "4+ years" },
@@ -393,7 +393,7 @@ export const content: Record<Lang, Content> = {
           org: "Vasonim",
           logo: "/logos/vasonim.png",
           country: "ro",
-          role: "Full Stack Developer",
+          role: "Full Stack Engineer",
           place: "Bucharest, Romania · Remote",
           dates: "Jan 2023 - Present",
           bullets: [
@@ -447,7 +447,7 @@ export const content: Record<Lang, Content> = {
           featured: true,
           description:
 
-            "Full stack app where users keep a shelf of movies and friends recommend titles.",
+            "Full stack app where users keep a shelf of movies, games, books and albums, and friends leave recommendations on it.",
           details:
 
             "REST API in Node.js, Express and MongoDB (16 endpoints, scrypt-hashed passwords, session cookies, rate limiting, friend-request state machine) and a Next.js/React front-end, deployed on Render and Vercel.",
@@ -505,7 +505,7 @@ export const content: Record<Lang, Content> = {
       ],
     },
     skills: {
-      title: "Skills",
+      title: "Stack",
       groups: [
         {
           name: "Front-end",
@@ -538,7 +538,7 @@ export const content: Record<Lang, Content> = {
             "MySQL",
             "Contentful",
             "Webhooks",
-            "AWS (CodeBuild, CloudFront)",
+            "AWS (CodeBuild, CloudFront, CloudWatch)",
             "RPA",
           ],
         },

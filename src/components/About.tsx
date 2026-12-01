@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { useLang } from '../i18n/context'
+import { ease, step } from '../motion'
 import { Reveal } from './Reveal'
 
 const countries = ['us', 'ro', 'no', 'nl', 'br', 'gb']
@@ -14,10 +15,10 @@ export function About() {
         {countries.map((code, i) => (
           <motion.div
             key={code}
-            initial={reduce ? false : { opacity: 0, scale: 1.15 }}
+            initial={reduce ? false : { opacity: 0, scale: 1.04 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 1.2, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, delay: i * step, ease }}
             className="overflow-hidden"
           >
             <img src={`https://flagcdn.com/w640/${code}.png`} alt="" loading="lazy" className="h-full w-full object-cover" />

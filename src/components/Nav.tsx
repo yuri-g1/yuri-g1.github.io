@@ -3,7 +3,8 @@ import { useState } from 'react'
 import type { Lang } from '../i18n/content'
 import { useLang } from '../i18n/context'
 
-const ease = [0.16, 1, 0.3, 1] as const
+import { distance, duration, ease } from '../motion'
+
 const langs: { code: Lang; flag: string; name: string }[] = [
   { code: 'pt', flag: 'br', name: 'Português' },
   { code: 'en', flag: 'us', name: 'English' },
@@ -48,9 +49,9 @@ export function Nav() {
 
   return (
     <motion.header
-      initial={reduce ? false : { opacity: 0, y: -12 }}
+      initial={reduce ? false : { opacity: 0, y: -distance }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: reduce ? 0 : 0.8, delay: 0.6, ease }}
+      transition={{ duration: reduce ? 0 : duration, delay: 0.3, ease }}
       className={`fixed inset-x-0 top-0 z-50 isolate ${scrolled ? '' : 'dark-scope'}`}
     >
       <motion.span

@@ -27,6 +27,7 @@ import {
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../i18n/context'
+import { duration, ease } from '../motion'
 import { Reveal } from './Reveal'
 
 const icons: Record<string, string> = {
@@ -76,6 +77,7 @@ const brandIcons: Record<string, string> = {
 
 const imageIcons: Record<string, string> = {
   Playwright: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg',
+  AWS: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg',
 }
 
 const glyphs: Record<string, Icon> = {
@@ -103,7 +105,7 @@ const glyphs: Record<string, Icon> = {
   WCAG: WheelchairIcon,
   'Testes de API': TestTubeIcon,
   'API testing': TestTubeIcon,
-  'AWS (CodeBuild, CloudFront)': CloudIcon,
+  'AWS (CodeBuild, CloudFront, CloudWatch)': CloudIcon,
   'Clean Code': CodeIcon,
   SOLID: CubeIcon,
   Scrum: ArrowsClockwiseIcon,
@@ -119,7 +121,26 @@ export function SkillIcon({ name }: { name: string }) {
   return src ? <img src={src} alt="" className="size-4 shrink-0" /> : null
 }
 
-const mainStack = ['React', 'Next.js (SSR/SSG)', 'TypeScript', 'JavaScript', 'Node.js', 'Express', 'MongoDB', 'MySQL']
+const mainStack = [
+  'React',
+  'Next.js (SSR/SSG)',
+  'Remix',
+  'TypeScript',
+  'JavaScript',
+  'Node.js',
+  'Express',
+  'Tailwind CSS',
+  'Three.js',
+  'GSAP',
+  'MongoDB',
+  'MySQL',
+  'AWS',
+  'Cloudflare',
+  'Vercel',
+  'Playwright',
+  'Git',
+  'GitHub',
+]
 
 export function Skills() {
   const { t, lang } = useLang()
@@ -141,20 +162,20 @@ export function Skills() {
         <h2 className="text-center text-5xl font-semibold leading-[0.95] tracking-[-0.05em] md:text-7xl">{t.skills.title}</h2>
       </Reveal>
 
-      <ul className="mx-auto mt-12 grid max-w-[60rem] grid-cols-2 gap-3 sm:grid-cols-4 md:mt-16">
+      <ul className="mx-auto mt-12 grid max-w-[72rem] grid-cols-2 gap-3 sm:grid-cols-3 md:mt-16 lg:grid-cols-6">
         {items.map((item, i) => (
           <motion.li
             key={item}
             initial={reduce ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: (i % 8) * 0.03 }}
-            className="flex aspect-[3/2] flex-col items-center justify-center gap-3 rounded-3xl sm:aspect-[4/3] sm:gap-4 bg-[#fbfbfa] p-4 text-center ring-1 ring-line transition-transform duration-300 hover:-translate-y-1"
+            transition={{ duration, delay: (i % 6) * 0.04, ease }}
+            className="flex aspect-[3/2] flex-col items-center justify-center gap-3 rounded-3xl sm:aspect-[4/3] sm:gap-4 bg-[#fbfbfa] p-4 text-center ring-1 ring-line transition-colors duration-300 hover:ring-fg/30"
           >
             <img
               src={imageIcons[item] ?? `https://cdn.simpleicons.org/${icons[item]}`}
               alt=""
-              className="size-9 sm:size-11 md:size-14"
+              className="size-9 sm:size-11 lg:size-12"
             />
             <span className="text-base font-semibold tracking-[-0.02em] md:text-lg">{item.replace(/ \(.*\)$/, '')}</span>
           </motion.li>

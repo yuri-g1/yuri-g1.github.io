@@ -2,7 +2,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { AVATAR_URL } from '../data'
 
-const ease = [0.16, 1, 0.3, 1] as const
+import { distance, duration, ease } from '../motion'
 
 export function HeroPhoto({ alt }: { alt: string }) {
   const reduce = useReducedMotion()
@@ -13,9 +13,9 @@ export function HeroPhoto({ alt }: { alt: string }) {
   return (
     <motion.div
       ref={ref}
-      initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 1.2, delay: 0.2, ease }}
+      initial={reduce ? false : { opacity: 0, y: distance }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration, delay: 0.05, ease }}
       className="relative aspect-square w-32 overflow-hidden rounded-full sm:w-40 lg:w-full lg:max-w-lg bg-accent ring-1 ring-line"
     >
       <motion.div style={{ scale }} className="h-full w-full">

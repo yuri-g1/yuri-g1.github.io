@@ -6,8 +6,17 @@ import { CodeField } from './CodeField'
 import { CvButton } from './CvButton'
 import { MailButton } from './MailButton'
 
-const ease = [0.16, 1, 0.3, 1] as const
+import { rise } from '../motion'
+
 const name = ['Yuri', 'Gabriel']
+const stack = [
+  { name: 'MongoDB', slug: 'mongodb' },
+  { name: 'Express', slug: 'express' },
+  { name: 'React', slug: 'react' },
+  { name: 'Node.js', slug: 'nodedotjs' },
+  { name: 'Next.js', slug: 'nextdotjs' },
+  { name: 'TypeScript', slug: 'typescript' },
+]
 const icon = 'grid size-12 place-items-center rounded-full border border-line transition-colors duration-300 hover:bg-fg hover:text-bg'
 
 export function Hero() {
@@ -23,54 +32,54 @@ export function Hero() {
         <div className="max-w-[760px]">
           <h1 className="flex flex-wrap justify-center gap-x-[0.22em] text-[clamp(3rem,9vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
             {name.map((word, i) => (
-              <span key={word} className="inline-block overflow-hidden pb-[0.06em]">
-                <motion.span
-                  className="block"
-                  initial={reduce ? false : { y: '105%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 1.1, delay: 0.1 + i * 0.12, ease }}
-                >
-                  {word}
-                </motion.span>
-              </span>
+              <motion.span key={word} className="inline-block pb-[0.06em]" {...rise(reduce, i)}>
+                {word}
+              </motion.span>
             ))}
           </h1>
 
-          <p className="mt-5 font-mono text-lg text-muted md:mt-7 md:text-2xl" aria-label={role}>
-            <span aria-hidden className="text-fg/40">&gt; </span>
-            <span aria-hidden>
-              {role.split('').map((ch, i) => (
-                <motion.span
-                  key={`${lang}-${i}`}
-                  initial={reduce ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.01, delay: 0.6 + i * 0.045 }}
-                  className="text-fg"
-                >
-                  {ch}
-                </motion.span>
+          <div className="mt-6 md:mt-8">
+            <motion.p className="pb-1 text-2xl font-medium leading-[1.1] tracking-[-0.04em] md:text-4xl" {...rise(reduce, 2)}>
+              {role}
+            </motion.p>
+            <motion.ul
+              {...rise(reduce, 3)}
+              className="mt-5 flex items-center justify-center gap-6 md:gap-8"
+            >
+              {stack.map((s) => (
+                <li key={s.slug} title={s.name} aria-label={s.name}>
+                  <span
+                    aria-hidden
+                    className="block size-6 bg-fg md:size-7"
+                    style={{
+                      maskImage: `url(https://cdn.simpleicons.org/${s.slug})`,
+                      WebkitMaskImage: `url(https://cdn.simpleicons.org/${s.slug})`,
+                      maskSize: 'contain',
+                      WebkitMaskSize: 'contain',
+                      maskRepeat: 'no-repeat',
+                      WebkitMaskRepeat: 'no-repeat',
+                      maskPosition: 'center',
+                      WebkitMaskPosition: 'center',
+                    }}
+                  />
+                </li>
               ))}
-            </span>
-            <span aria-hidden className="ml-1 inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-fg motion-safe:animate-[blink_1s_steps(1)_infinite]" />
-          </p>
+            </motion.ul>
+          </div>
 
-          <AnimatePresence mode="wait" initial={false}>
+          <AnimatePresence mode="wait">
             <motion.p
               key={lang}
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.8, delay: 0.2, ease }}
-              className="mx-auto mt-8 max-w-[62ch] text-[15px] leading-relaxed text-muted md:mt-10 md:text-lg"
+              {...rise(reduce, 4)}
+              exit={{ opacity: 0, transition: { duration: 0.2 } }}
+              className="mx-auto mt-8 max-w-[68ch] text-[15px] leading-relaxed text-fg md:mt-9 md:text-base"
             >
               {t.hero.summary}
             </motion.p>
           </AnimatePresence>
 
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5, ease }}
+            {...rise(reduce, 5)}
             className="mt-10 flex flex-wrap items-center justify-center gap-3"
           >
             <CvButton label={t.hero.cvLabel} />
@@ -86,9 +95,7 @@ export function Hero() {
           </motion.div>
 
           <motion.ul
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
+            {...rise(reduce, 6)}
             className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-xs text-muted"
           >
             <li>
