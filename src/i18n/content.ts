@@ -215,7 +215,7 @@ export const content: Record<Lang, Content> = {
             "Extensão para o Chrome que mostra quanto tempo você passa em cada site e te cutuca com uma preguiça sonolenta quando a pausa vira procrastinação.",
           details:
             "Conta o tempo por domínio, deixa você marcar sites como produtivos ou distrativos, gera relatórios diários e semanais e tem um modo foco que bloqueia distrações. Tudo fica no seu computador por padrão.",
-          stack: ["TypeScript", "Next.js (SSR/SPA)", "React.js", "Tailwind CSS", "Vercel"],
+          stack: ["TypeScript", "React.js", "Node.js", "PostgreSQL", "Next.js", "Vercel"],
           image: "/snoozy.png",
           site: "https://snoozy-lp.vercel.app/",
           status: "Em desenvolvimento",
@@ -468,7 +468,7 @@ export const content: Record<Lang, Content> = {
             "A Chrome extension that shows how much time you spend on each site and nudges you with a sleepy sloth when a break turns into procrastination.",
           details:
             "Tracks time per domain, lets you label sites as productive or distracting, builds daily and weekly reports and has a focus mode that blocks distractions. Everything stays on your computer by default.",
-          stack: ["TypeScript", "Next.js (SSR/SPA)", "React.js", "Tailwind CSS", "Vercel"],
+          stack: ["TypeScript", "React.js", "Node.js", "PostgreSQL", "Next.js", "Vercel"],
           image: "/snoozy.png",
           site: "https://snoozy-lp.vercel.app/",
           status: "In progress",

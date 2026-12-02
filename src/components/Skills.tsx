@@ -47,6 +47,8 @@ const icons: Record<string, string> = {
   Cloudflare: 'cloudflare',
   Airtable: 'airtable',
   'Next.js (SSR/SPA)': 'nextdotjs',
+  'Next.js': 'nextdotjs',
+  PostgreSQL: 'postgresql',
   Remix: 'remix',
   'Tailwind CSS': 'tailwindcss',
   'Three.js': 'threedotjs',
